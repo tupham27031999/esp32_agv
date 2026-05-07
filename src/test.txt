@@ -1,0 +1,49 @@
+# ====================================================================
+#            DANH SÁCH LỆNH TEST CHO ESP32 QUA SERIAL
+# ====================================================================
+#
+# Chú ý: ESP32 sẽ gửi lại tin nhắn xác nhận (ack#...) sau khi nhận mỗi lệnh.
+# Ví dụ: Gửi "nang_ha#nang#0#0", ESP32 sẽ phản hồi "ack#nang_ha#nang#0#0\r\n"
+
+# --- Lệnh điều khiển Nâng/Hạ ---
+
+# Bắt đầu quá trình NÂNG. Motor sẽ chạy cho đến khi cảm biến IN7 tác động.
+nang_ha#nang#0#0
+
+# Bắt đầu quá trình HẠ. Motor sẽ chạy cho đến khi cảm biến IN6 tác động.
+nang_ha#ha#0#0
+
+
+# --- Lệnh điều khiển Output trực tiếp qua 'data' ---
+# Lệnh 'data' dùng để điều khiển trực tiếp các chân output.
+# Giá trị số là một bitmask: bit 0 -> OUT1, bit 1 -> OUT2, ..., bit 4 -> OUT5.
+# Ví dụ: 16 = 2^4, nghĩa là bật bit thứ 4 (OUT5).
+
+# Bật loa (OUT5). Giá trị = 16 (2^4)
+data#16#dung_hoat_dong_0#0#0
+
+# Tắt loa (và các output khác). Giá trị = 0
+data#0#dung_hoat_dong_0#0#0
+
+
+# --- Lệnh chức năng đặc biệt ---
+
+# Nhả phanh xe (kích hoạt OUT6 ở mức LOW trong một chu kỳ)
+loai_bo_phanh_xe#1#0#0
+
+# Bắt đầu đếm ngược 5 giây để tắt nguồn 24V (giả lập)
+off_24v#0#0#0
+
+
+# --- Lệnh ACK (Xác nhận) ---
+# Dùng để giả lập Python gửi xác nhận cho ESP32.
+# Khi ESP32 gửi tin nhắn "input_status#...", bạn có thể gửi lệnh này
+# để báo cho ESP32 rằng Python đã nhận được và ngừng gửi lại.
+
+# Xác nhận đã nhận tin nhắn trạng thái input
+ack#input_status
+
+# Xác nhận đã nhận tin nhắn trạng thái an toàn
+ack#safety_status
+
+# ====================================================================
